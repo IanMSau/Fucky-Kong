@@ -22,7 +22,7 @@
   "isEcma":false,
   "LibraryEmitters":[],
   "MetaData":{
-    "IDEVersion":"2026.0.0.16",
+    "IDEVersion":"2026.1.1.34",
   },
   "name":"Fucky Kong",
   "resources":[
@@ -39,8 +39,11 @@
     {"id":{"name":"IanRoom","path":"rooms/IanRoom/IanRoom.yy",},},
     {"id":{"name":"InitializationRoom","path":"rooms/InitializationRoom/InitializationRoom.yy",},},
     {"id":{"name":"Room1","path":"rooms/Room1/Room1.yy",},},
-    {"id":{"name":"oGuy_Ian_Jab","path":"sequences/oGuy_Ian_Jab/oGuy_Ian_Jab.yy",},},
+    {"id":{"name":"oGuy_Ian_FTilt_Events1","path":"scripts/oGuy_Ian_FTilt_Events1/oGuy_Ian_FTilt_Events1.yy",},},
+    {"id":{"name":"oGuy_Ian_FTilt","path":"sequences/oGuy_Ian_FTilt/oGuy_Ian_FTilt.yy",},},
+    {"id":{"name":"Guy_FTilt","path":"sprites/Guy_FTilt/Guy_FTilt.yy",},},
     {"id":{"name":"Guy_Idle","path":"sprites/Guy_Idle/Guy_Idle.yy",},},
+    {"id":{"name":"Guy_Turn","path":"sprites/Guy_Turn/Guy_Turn.yy",},},
     {"id":{"name":"s_platform","path":"sprites/s_platform/s_platform.yy",},},
     {"id":{"name":"sBackground","path":"sprites/sBackground/sBackground.yy",},},
     {"id":{"name":"sGroundTile","path":"sprites/sGroundTile/sGroundTile.yy",},},

@@ -8,3 +8,8 @@ if (debug_draw)
     draw_text_transformed(x - 16*10, y - 28*10, state_names[state], 0.5*10, 0.5*10, 0);
     draw_text_transformed(x - 16*10, y - 22*10, "jumps " + string(jumps_left), 0.5*10, 0.5*10, 0);
 }
+if (hit)
+{
+	draw_set_color(c_white);
+    draw_text_transformed(x - 16*10, y - 34*10, "OUCH!", 0.5*10, 0.5*10, 0);
+}

@@ -1,0 +1,2 @@
+_switchstate = 0;
+

@@ -65,7 +65,14 @@ jumps_left   = stats.max_jumps;
 fast_falling = false;
 grounded     = false;
 debug_draw   = false;
+hit = false;
 
+// handles animations and sequences
+active_animation = -1;
+active_sequence = -1;
+_mySeq = 0;
+
+//handles current damage
 damage = 0;
 
 // DEBUG: respawn point for falling off the stage
@@ -81,6 +88,7 @@ input =
 	prev_y       : 0,
 	walk_held    : false,
 	jump_held    : false,
+	attack_pressed : false,
 	jump_buffer  : 0,
 	down_pressed : false,
 };
@@ -95,7 +103,7 @@ poll_input = function()
 		var _jump_pressed = keyboard_check_pressed(vk_space) || keyboard_check_pressed(ord("X"));  // jump went down this frame
 		var _jump_held    = keyboard_check(vk_space) || keyboard_check(ord("X"));  // jump is being held
 		var _walk         = keyboard_check(vk_shift);  // walk modifier
-		var _katt = keyboard_check_pressed(ord("O"));
+		var _katt = keyboard_check_pressed(ord("M")); //attack is pressed
 
 		// use whatever controller is plugged in first
 		var _sx = 0;    // controller stick x
@@ -138,8 +146,31 @@ poll_input = function()
 		else if (input.jump_buffer > 0) input.jump_buffer--;
 
 		input.down_pressed = (input.y >= STICK_PRESS_THRESHOLD) && (input.prev_y < STICK_PRESS_THRESHOLD);
+		
+		input.attack_pressed =  _katt;
 	}
 };
+
+StartAnimation = function(_animation)
+{
+	active_animation = _animation;
+	active_sequence = layer_sequence_create(layer, x, y, _animation);
+	_mySeq = layer_sequence_get_instance(active_sequence);
+	layer_sequence_xscale(active_sequence, facing);
+}
+
+CheckAnimation = function () {
+	if (active_sequence == undefined) return;
+	
+	if (layer_sequence_is_finished(active_sequence)) {
+		layer_sequence_destroy(active_sequence);
+		
+		active_animation = -1;
+		active_sequence = -1;
+		image_alpha = 1;
+		change_state(PSTATE.IDLE);
+	}
+}
 
 // _new_state: a PSTATE value, also resets the frame counter
 change_state = function(_new_state)
@@ -233,7 +264,13 @@ move_and_collide_frac = function()
 
 enter_attack = function()
 {
-	change_state(PSTATE.ATTACKING);
+	image_alpha = 0;
+	vsp = 0;
+	vsp_frac = 0;
+	hsp = 0;
+	hsp_frac = 0;
+	StartAnimation(oGuy_Ian_FTilt);
+	//_mySeq.reference_MyGuy(id);
 };
 
 enter_histun = function()

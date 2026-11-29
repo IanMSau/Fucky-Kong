@@ -1,3 +1,4 @@
+CheckAnimation();
 poll_input();
 if (keyboard_check_pressed(vk_f1)) debug_draw = !debug_draw;
 
@@ -11,6 +12,7 @@ var _down_held = (input.y >= STICK_PRESS_THRESHOLD);  // down held far enough to
 switch (state)
 {
 	case PSTATE.IDLE:
+		if (input.attack_pressed) {change_state(PSTATE.ATTACKING); enter_attack(); break;}
 		hsp = approach(hsp, 0, _s.ground_friction);
 		if (consume_jump()) { change_state(PSTATE.JUMPSQUAT); break; }
 		if (_down_held)     { change_state(PSTATE.CROUCH);    break; }
@@ -125,6 +127,8 @@ switch (state)
 		{
 			change_state(_down_held ? PSTATE.CROUCH : PSTATE.IDLE);
 		}
+		break;
+	case PSTATE.ATTACKING:
 		break;
 }
 

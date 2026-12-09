@@ -1,5 +1,5 @@
-if(other.creator != id)
+if(other.creator != id && other.active == true)
 {	
 	hit = true;
-	enter_histun();
+	//enter_histun(other.damage, other.angle);
 }

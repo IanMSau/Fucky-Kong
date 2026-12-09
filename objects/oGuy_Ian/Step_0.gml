@@ -130,6 +130,13 @@ switch (state)
 		break;
 	case PSTATE.ATTACKING:
 		break;
+	case PSTATE.HITSTUN:
+		var _launchx = lengthdir_x(launch_speed, launch_angle);
+		var _launchy = lengthdir_y(launch_speed, launch_angle);
+		vsp = approach(vsp, 0, _launchy)
+		hsp = approach(hsp, 0, _launchx);
+		launch_speed -= .015;
+		break;
 }
 
 if (state != PSTATE.AIR && grounded) vsp = 0;

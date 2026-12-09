@@ -38,6 +38,10 @@
   "physicsStartAwake":true,
   "properties":[
     {"$GMObjectProperty":"v2","%Name":"PossessInput_","filters":[],"listItems":[],"multiselect":false,"name":"PossessInput_","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"true","varType":3,},
+    {"$GMObjectProperty":"v2","%Name":"FTilt","filters":[],"listItems":[],"multiselect":false,"name":"FTilt","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resource":{"name":"oGuy_Ian_FTilt","path":"sequences/oGuy_Ian_FTilt/oGuy_Ian_FTilt.yy",},"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"oGuy_Ian_FTilt","varType":5,},
+    {"$GMObjectProperty":"v2","%Name":"FTilt_Damage","filters":[],"listItems":[],"multiselect":false,"name":"FTilt_Damage","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"9.0","varType":0,},
+    {"$GMObjectProperty":"v2","%Name":"FTilt_ShieldStun","filters":[],"listItems":[],"multiselect":false,"name":"FTilt_ShieldStun","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"6","varType":0,},
+    {"$GMObjectProperty":"v2","%Name":"FTilt_Angle","filters":[],"listItems":[],"multiselect":false,"name":"FTilt_Angle","rangeEnabled":false,"rangeMax":10.0,"rangeMin":0.0,"resourceType":"GMObjectProperty","resourceVersion":"2.0","value":"44","varType":0,},
   ],
   "resourceType":"GMObject",
   "resourceVersion":"2.0",

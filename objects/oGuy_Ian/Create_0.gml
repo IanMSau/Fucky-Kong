@@ -50,6 +50,7 @@ stats =
 	jump_h_boost     : 0.6*10,  // how much the stick adds to hsp on jump
 	max_jumps        : 2,
 	landing_frames   : 4,
+	weight			 : 75,
 };
 
 // initial values all zero
@@ -57,6 +58,8 @@ hsp      = 0;
 vsp      = 0;
 hsp_frac = 0;
 vsp_frac = 0;
+launch_speed = 0;
+launch_angle = 0;
 
 facing       = 1;
 state        = PSTATE.IDLE;
@@ -151,11 +154,20 @@ poll_input = function()
 	}
 };
 
-StartAnimation = function(_animation)
+StartAnimation = function(_animation, damage = -1, shieldstun = -1)
 {
 	active_animation = _animation;
 	active_sequence = layer_sequence_create(layer, x, y, _animation);
 	_mySeq = layer_sequence_get_instance(active_sequence);
+	_mySeq._myGuy = id;
+	if(damage != -1)
+	{
+		_mySeq.damage = damage;
+	}
+	if(shieldstun != -1)
+	{
+		_mySeq.shieldstun = shieldstun;
+	}
 	layer_sequence_xscale(active_sequence, facing);
 }
 
@@ -269,12 +281,19 @@ enter_attack = function()
 	vsp_frac = 0;
 	hsp = 0;
 	hsp_frac = 0;
-	StartAnimation(oGuy_Ian_FTilt);
-	//_mySeq.reference_MyGuy(id);
+	StartAnimation(FTilt);
 };
 
-enter_histun = function()
+enter_histun = function(_dam, _angle, _scal = 1, _knock = 0, _rat = 1)
 {
 	change_state(PSTATE.HITSTUN);
+	launch_speed = .03 * calculate_damage(_dam, _scal, _knock, _rat);
+	launch_angle = _angle;
 };
 
+calculate_damage = function(_dam, _scal = 1, _knock = 0, _rat = 1)
+{
+	var _per = damage + _dam;
+	damage = _per;
+	return ((((((_per/10) + ((_per * _dam)/20))*(200/(weight+100))*1.4)+18)*_scal)+_knock)*_rat;
+};

@@ -12,4 +12,5 @@ if (hit)
 {
 	draw_set_color(c_white);
     draw_text_transformed(x - 16*10, y - 34*10, "OUCH!", 0.5*10, 0.5*10, 0);
+	draw_text_transformed(x - 16*10, y - 40*10, launch_angle, 0.5*10, 0.5*10, 0);
 }

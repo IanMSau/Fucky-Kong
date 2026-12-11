@@ -133,20 +133,25 @@ switch (state)
 	case PSTATE.HITSTUN:
 		var _launchx = lengthdir_x(launch_speed, launch_angle);
 		var _launchy = lengthdir_y(launch_speed, launch_angle);
-		vsp = approach(vsp, 0, _launchy)
-		hsp = approach(hsp, 0, _launchx);
-		launch_speed -= .015;
+		//vsp = approach(vsp, 0, _launchy*10);
+		vsp = _launchy * 10;
+		//hsp = approach(hsp, 0, _launchx*10);
+		hsp = _launchx * 10;
 		break;
 }
 
-if (state != PSTATE.AIR && grounded) vsp = 0;
+if ((state != PSTATE.AIR && state != PSTATE.HITSTUN) && grounded) vsp = 0;
 
 move_and_collide_frac();
+if(launch_speed != 0)
+{
+	launch_speed -= .015;
+}
 
 // check if we landed or walked off something
 grounded = place_meeting(x, y + 1, oGroundTile);
 
-if (state == PSTATE.AIR)
+if (state == PSTATE.AIR || state == PSTATE.HITSTUN)
 {
 	if (grounded && vsp >= 0) land();
 }
@@ -156,6 +161,11 @@ else if (!grounded)
 	jumps_left = _s.max_jumps - 1;
 	enter_air();
 }
+
+/*if(launch_speed <= 0 && state == PSTATE.HITSTUN)
+{
+	change_state(grounded ? PSTATE.IDLE : PSTATE.AIR);
+}*/
 
 // DEBUG: send back to spawn after leaving the room
 if (y > room_height + 64 || x < -64 || x > room_width + 64)

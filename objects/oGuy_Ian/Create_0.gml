@@ -281,7 +281,13 @@ enter_attack = function()
 	vsp_frac = 0;
 	hsp = 0;
 	hsp_frac = 0;
-	StartAnimation(FTilt);
+	StartAnimation(FTilt, FTilt_Damage);
+	_mySeq.angle = flip_angle(FTilt_Angle, facing);
+};
+
+flip_angle = function(_ang, _fac)
+{
+	return _fac ? _ang : _ang + 90;
 };
 
 enter_histun = function(_dam, _angle, _scal = 1, _knock = 0, _rat = 1)
@@ -295,5 +301,5 @@ calculate_damage = function(_dam, _scal = 1, _knock = 0, _rat = 1)
 {
 	var _per = damage + _dam;
 	damage = _per;
-	return ((((((_per/10) + ((_per * _dam)/20))*(200/(weight+100))*1.4)+18)*_scal)+_knock)*_rat;
+	return ((((((_per/10) + ((_per * _dam)/20))*(200/(stats.weight+100))*1.4)+18)*_scal)+_knock)*_rat;
 };

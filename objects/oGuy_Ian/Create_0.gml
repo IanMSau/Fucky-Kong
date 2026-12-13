@@ -220,6 +220,7 @@ start_dash = function(_dir)
 {
 	facing = _dir;
 	hsp = _dir * stats.dash_speed;
+	sprite_index = Guy_Run;
 	change_state(PSTATE.DASH);
 };
 

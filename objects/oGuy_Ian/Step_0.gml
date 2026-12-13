@@ -22,6 +22,7 @@ switch (state)
 			{
 				facing = _dir;
 				change_state(PSTATE.WALK);
+				sprite_index = Guy_Walk;
 			}
 			else start_dash(_dir);
 		}
@@ -30,7 +31,7 @@ switch (state)
 	case PSTATE.WALK:
 		if (consume_jump()) { change_state(PSTATE.JUMPSQUAT); break; }
 		if (_down_held)     { change_state(PSTATE.CROUCH);    break; }
-		if (_dir == 0)      { change_state(PSTATE.IDLE);      break; }
+		if (_dir == 0)      { change_state(PSTATE.IDLE);  sprite_index = Guy_Idle;     break; }
 		if (!is_walking_input()) { start_dash(_dir); break; }
 
 		facing = _dir;
@@ -50,14 +51,14 @@ switch (state)
 		if (state_timer >= _s.dash_frames)
 		{
 			if (_dir == facing) change_state(PSTATE.RUN);
-			else change_state(PSTATE.IDLE);
+			else {change_state(PSTATE.IDLE); sprite_index = Guy_Idle;}
 		}
 		break;
 
 	case PSTATE.RUN:
 		if (consume_jump()) { change_state(PSTATE.JUMPSQUAT); break; }
 		if (_down_held)     { change_state(PSTATE.CROUCH);    break; }
-		if (_dir == 0)      { change_state(PSTATE.IDLE);      break; }
+		if (_dir == 0)      { change_state(PSTATE.IDLE);  sprite_index = Guy_Idle;    break; }
 		if (_dir == -facing){ change_state(PSTATE.SKID);      break; }
 
 		hsp = approach(hsp, facing * _s.run_max, _s.run_accel);
@@ -71,14 +72,14 @@ switch (state)
 		{
 			facing = -facing;
 			if (_dir == facing) change_state(PSTATE.RUN);
-			else change_state(PSTATE.IDLE);
+			else {change_state(PSTATE.IDLE) sprite_index = Guy_Idle;};
 		}
 		break;
 
 	case PSTATE.CROUCH:
 		hsp = approach(hsp, 0, _s.ground_friction);
 		if (consume_jump()) { change_state(PSTATE.JUMPSQUAT); break; }
-		if (!_down_held)    { change_state(PSTATE.IDLE);      break; }
+		if (!_down_held)    { change_state(PSTATE.IDLE);  sprite_index = Guy_Idle;    break; }
 		break;
 
 	case PSTATE.JUMPSQUAT:
@@ -126,6 +127,7 @@ switch (state)
 		if (state_timer >= _s.landing_frames)
 		{
 			change_state(_down_held ? PSTATE.CROUCH : PSTATE.IDLE);
+			sprite_index = _down_held ? Guy_Idle : Guy_Idle;
 		}
 		break;
 	case PSTATE.ATTACKING:
@@ -162,10 +164,11 @@ else if (!grounded)
 	enter_air();
 }
 
-/*if(launch_speed <= 0 && state == PSTATE.HITSTUN)
+if(launch_speed <= 0 && state == PSTATE.HITSTUN)
 {
 	change_state(grounded ? PSTATE.IDLE : PSTATE.AIR);
-}*/
+	hit = false;
+}
 
 // DEBUG: send back to spawn after leaving the room
 if (y > room_height + 64 || x < -64 || x > room_width + 64)
@@ -178,5 +181,8 @@ if (y > room_height + 64 || x < -64 || x > room_width + 64)
 	vsp_frac = 0;
 	fast_falling = false;
 	jumps_left = _s.max_jumps;
+	hit = false;
+	damage = 0;
 	change_state(PSTATE.IDLE);
+	sprite_index = Guy_Idle;
 }

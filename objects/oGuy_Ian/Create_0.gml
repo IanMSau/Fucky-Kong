@@ -288,7 +288,7 @@ enter_attack = function()
 
 flip_angle = function(_ang, _fac)
 {
-	return _fac ? _ang : _ang + 90;
+	return _ang < 180 ? ( _fac ? _ang : 180 - _ang) : ( _fac ? _ang : 180 + ( 360 - _ang));
 };
 
 enter_histun = function(_dam, _angle, _scal = 1, _knock = 0, _rat = 1)
